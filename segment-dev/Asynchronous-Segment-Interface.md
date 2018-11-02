@@ -2,7 +2,7 @@
 
 Segments in P10K follow a standardized interface, composed of multiple functions defined in various `autoload`ed files.
 
-This document describes the interface for asynchronous segments. If you are looking for synchronous segments (much simpler), look at the [Standard Interface Docs](Segment-Interface:-Synchronous).
+This document describes the interface for asynchronous segments. If you are looking for synchronous segments (much simpler), look at the [Standard Interface Docs](/segment-dev/Synchronous-Segment-Interface).
 
 We will be continuing to use the `segmint` placeholder name in these examples.
 
