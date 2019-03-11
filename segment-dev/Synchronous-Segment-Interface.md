@@ -1,17 +1,17 @@
-# P10K Segment Interface
+# ZINC Segment Interface
 
-Segments in P10K follow a standardized interface, composed of multiple functions defined in various `autoload`ed files.
+Segments in ZINC follow a standardized interface, composed of multiple functions defined in various `autoload`ed files.
 
 For these examples, we will be using a placeholder name for the segment name, `segmint`.
 
 # Functions
 
-Functions that get called by P10K.
+Functions that get called by ZINC.
 
 ## Required: `segmint(){}`
 
 Note:
-> Official segments will be prefixed with `p10ks_` (P10K Segment)
+> Official segments will be prefixed with `zincs_` (ZINC Segment)
 
 This function should set the string (scalar) variable `REPLY` to the output of the segment. This output will be the text that gets rendered into the prompt.
 
@@ -36,7 +36,7 @@ Note:
 
 ## Optional: `segmint_fg(){}` and `segmint_bg(){}`
 
-If `$1` (fg) or `$2` (bg) are set as `CONDITIONAL` in the segment options, P10K will call these functions to get the desired foreground/background color settings.
+If `$1` (fg) or `$2` (bg) are set as `CONDITIONAL` in the segment options, ZINC will call these functions to get the desired foreground/background color settings.
 
 ## Optional: `segmint_display_hidden(){}`
 
@@ -54,13 +54,13 @@ This is so that segments are shown by default.
 
 This and other asynchronous segment functions are covered in detail in the [Asynchronous Interface Docs](segment_interface_async.md).
 
-# Using P10K hooks
+# Using ZINC hooks
 
-P10K makes a few hooks available for segments that request them:
+ZINC makes a few hooks available for segments that request them:
 
 | Hook | Description |
 | --- | --- |
-| `_p10k_preexec` | Executed in the `preexec` ZSH hook, but in the proper P10K context. |
-| `_p10k_precmd` | Same as `preexec`, but in the P10K `precmd` function. |
-| `_p10k_chpwd` | Executed after the segment worker has also updated it's PWD, during normal ZSH `chpwd` hook. |
-| `_p10k_async_complete` | This hook is triggered when all the async tasks have finished completely and **after** the final prompt rendering. It will not be triggered if a command line is processed before the async tasks all return. |
+| `_zinc_preexec` | Executed in the `preexec` ZSH hook, but in the proper ZINC context. |
+| `_zinc_precmd` | Same as `preexec`, but in the ZINC `precmd` function. |
+| `_zinc_chpwd` | Executed after the segment worker has also updated it's PWD, during normal ZSH `chpwd` hook. |
+| `_zinc_async_complete` | This hook is triggered when all the async tasks have finished completely and **after** the final prompt rendering. It will not be triggered if a command line is processed before the async tasks all return. |

@@ -1,37 +1,37 @@
-# Configuring P10K
+# Configuring ZINC
 
-P10K uses an associative array for most generic options. The key is the name of the segment, and the value is a `;`-separated list.
+ZINC uses an associative array for most generic options. The key is the name of the segment, and the value is a `;`-separated list.
 
-Most segments have options, but P10K specifies 4 global options that always mean the same thing for every segment.
+Most segments have options, but ZINC specifies 4 global options that always mean the same thing for every segment.
 
 They are, in order:
 
 **Foreground Color, Background Color, Display/Render mode, Asynchronous render mode**
 
-You set these configuration options in the `p10k_opts` associative array, like in any of these **equivalent** examples:
+You set these configuration options in the `zinc_opts` associative array, like in any of these **equivalent** examples:
 
 ```
-# p10k has been loaded
-p10k_opts[some_segment]="fg_color;bg_color;normal;normal"
+# zinc has been loaded
+zinc_opts[some_segment]="fg_color;bg_color;normal;normal"
 ```
 
 ```
-typeset -gA p10k_opts
-p10k_opts=(
+typeset -gA zinc_opts
+zinc_opts=(
   some_segment "fg_color;bg_color;normal;normal"
 )
-# load p10k
+# load zinc
 ```
 
 ```
-# load p10k
+# load zinc
 # options that are blank will be filled with their default values automatically
-p10k_opts[some_segment]="fg_color;bg_color;;"
+zinc_opts[some_segment]="fg_color;bg_color;;"
 ```
 
 ## Defaults
 
-If at any time you don't know what the default options are, just use `echo ${(kvj.\n.)p10k_opts}` which will display all the segment names followed by their currently-set options string.
+If at any time you don't know what the default options are, just use `echo ${(kvj.\n.)zinc_opts}` which will display all the segment names followed by their currently-set options string.
 
 ## Foreground and Background
 
@@ -45,7 +45,7 @@ You can set this to `normal` to ensure the segment is always shown, although som
 
 ## Async mode
 
-This option normally is not intended for user configuration, as segments will inform P10K whether they are async or not using their default options function `_default_opts`.
+This option normally is not intended for user configuration, as segments will inform ZINC whether they are async or not using their default options function `_default_opts`.
 
 This being `async` means that the segment is asynchronous. This requires some additional functions, so you can't just apply this option to segments which don't support it.
 
@@ -57,7 +57,7 @@ For example, the `cwd` segment uses the 5th argument as the strategy, and argume
 
 ```
 # first 4 options are defaults, the cwd segment will use the additional args
-p10k_opts=(
-  p10ks_cwd ';;;;rtab;-t;-l'
+zinc_opts=(
+  zincs_cwd ';;;;rtab;-t;-l'
 )
 ```

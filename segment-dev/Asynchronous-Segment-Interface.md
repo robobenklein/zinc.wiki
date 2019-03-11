@@ -1,6 +1,6 @@
-# P10K Asynchronous Segment Interface
+# ZINC Asynchronous Segment Interface
 
-Segments in P10K follow a standardized interface, composed of multiple functions defined in various `autoload`ed files.
+Segments in ZINC follow a standardized interface, composed of multiple functions defined in various `autoload`ed files.
 
 This document describes the interface for asynchronous segments. If you are looking for synchronous segments (much simpler), look at the [Standard Interface Docs](/segment-dev/Synchronous-Segment-Interface).
 
@@ -51,4 +51,4 @@ This function is called as soon as the async job is given to the worker.
 
 You should use this function to clear old returned values so the user is not presented with stale data.
 
-This function is passed the same 4 or more args from the `p10k_opts` mapping. See the synchronous docs for the explanation on these.
+This function is passed the same 4 or more args from the `zinc_opts` mapping. See the synchronous docs for the explanation on these.
