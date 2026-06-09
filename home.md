@@ -8,15 +8,11 @@ If you're looking for a specific segment's documentation, you should check the i
 
 Installation should be very easy, using a plugin manager makes it even easier.
 
-If you don't have a plugin manager, I'd recommend any of the following:
-
- - [Zplugin](https://github.com/zdharma/zplugin)
- - [Antigen](https://github.com/zsh-users/antigen) (or a fork)
- - [Zplug](https://github.com/zplug/zplug)
+If you don't have a plugin manager, I'd recommend [Zinit](https://github.com/zdharma-continuum/zinit)
 
 ZINC does not depend on any other library, Oh-My-Zsh or Prezto are *not required*.
 
-### Zplugin
+### Zinit
 
 ```
 zplugin ice nocompletions # zinc has no need for completion symlinking
@@ -35,14 +31,6 @@ zplugin load robobenklein/zinc
 ```
 
 This delays loading ZINC until just after the rest of the shell starts up. If you're on a system with an SSD or ZINC is in memory cache, you might not notice the difference.
-
-### Antigen
-
-```
-antigen bundle https://gitlab.com/robobenklein/zinc
-# OR
-antigen bundle robobenklein/zinc
-```
 
 ### Without a plugin manager
 
