@@ -15,19 +15,19 @@ ZINC does not depend on any other library, Oh-My-Zsh or Prezto are *not required
 ### Zinit
 
 ```
-zplugin ice nocompletions # zinc has no need for completion symlinking
-zplugin load robobenklein/zinc
+zinit ice nocompletions # zinc has no need for completion symlinking
+zinit load robobenklein/zinc
 ```
 
-If you don't care for Zplugin's tracking and advanced heuristics, loading the plugin with `zplugin light robobenklein/zinc` may give better startup times.
+If you don't care for Zinit's tracking and advanced heuristics, loading the plugin with `Zinit light robobenklein/zinc` may give better startup times.
 
-If you're on a system with a very slow disk or network-mounted storage, ZINC can be loaded with Zplugin's turbo mode:
+If you're on a system with a very slow disk or network-mounted storage, ZINC can be loaded with Zinit's turbo mode:
 
 ```
 PROMPT=" loading > "
-zplugin ice nocompletions wait'!0' \
+zinit ice nocompletions wait'!0' \
   atload'prompt_zinc_render_to_vars;zle .reset-prompt'
-zplugin load robobenklein/zinc
+zinit load robobenklein/zinc
 ```
 
 This delays loading ZINC until just after the rest of the shell starts up. If you're on a system with an SSD or ZINC is in memory cache, you might not notice the difference.
